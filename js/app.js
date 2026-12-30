@@ -974,7 +974,6 @@
                   ? `<p class="sys-req"><strong>Yêu cầu hệ thống:</strong> ${escapeHtml(app.systemRequirements)}</p>`
                   : ""
               }
-              ${changelogHtml}
             </div>
           </div>
         </section>
