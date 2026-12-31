@@ -8,8 +8,8 @@
  *     1. FXEECAD     (Đã phát hành — v1.2.9)
  *     2. FXEEPDF     (Đã phát hành — v1.1.9)
  *     3. FXEEREBAR   (Đã phát hành — v1.0.3)
- *     4. FXEE3D      (Coming Soon)
- *     5. FXEEPROJECT (Coming Soon)
+ *     4. FXEEPROJECT (Đã phát hành — v1.0.9)
+ *     5. FXEE3D      (Coming Soon)
  *
  * Mỗi phần mềm có `featureShowcases`: danh sách tính năng nổi bật đi kèm ảnh
  * chụp thực tế (hoặc khung kỹ thuật chờ cập nhật cho sản phẩm đang phát triển).
@@ -115,8 +115,8 @@ window.SITE_CONFIG = {
       step: "04",
       appId: "fxeeproject",
       name: "FXEEPROJECT",
-      role: "Tiến độ, Nguồn lực & Chi phí dự án",
-      summary: "Lập tiến độ Gantt/CPM, gắn khối lượng từ CAD/Rebar và kiểm soát tiến độ – nghiệm thu dự án.",
+      role: "Tiến độ .MPP, Gantt, PERT & EVM",
+      summary: "Đọc/sửa/lưu trực tiếp .mpp thay thế Microsoft Project, hỗ trợ P6 .xer, sơ đồ PERT, Tài nguyên & S-Curve.",
       color: "#007668",
     },
     {
@@ -174,9 +174,14 @@ window.SITE_CONFIG = {
         "FXEEREBAR v1.0.3 là mô-đun cốt thép độc lập hoạt động trực tiếp trên thẻ Ribbon FXEEREBAR của FXEECAD (từ bản v1.2.7 trở lên). Bạn có thể cài và cập nhật nóng FXEEREBAR mà không cần khởi động lại FXEECAD.",
     },
     {
-      question: "FXEE3D và FXEEPROJECT khi nào có link tải chính thức?",
+      question: "FXEEPROJECT có mở và lưu ngược file Microsoft Project (.mpp) được không?",
       answer:
-        "FXEE3D và FXEEPROJECT hiện đang ở trạng thái Coming Soon — sẽ ra mắt trong thời gian tới. Link tải chính thức và bộ ảnh chụp thực tế sẽ được cập nhật trực tiếp trên từng Sheet ngay khi phát hành.",
+        "Có! FXEEPROJECT v1.0.9 đọc, chỉnh sửa và lưu trực tiếp file Microsoft Project nhị phân (.mpp 2016–365) giữ nguyên cấu trúc WBS, lịch 6–7 ngày + ngày lễ, màu sắc từng dòng, Logo Header/Footer, thanh Bar 5 vị trí — đồng thời hỗ trợ mở Primavera P6 (.xer), Excel (.xlsx) và MSPDI (.xml) hoàn toàn miễn phí.",
+    },
+    {
+      question: "FXEE3D khi nào có link tải chính thức?",
+      answer:
+        "FXEE3D hiện đang ở trạng thái Coming Soon — sẽ ra mắt trong thời gian tới. Link tải chính thức và bộ ảnh chụp thực tế sẽ được cập nhật trực tiếp trên Sheet FXEE3D ngay khi phát hành.",
     },
     {
       question: "FXEEPDF có thay thế được Adobe Acrobat và pdfFactory Pro không?",
@@ -736,98 +741,124 @@ window.SOFTWARE_LIST = [
     id: "fxeeproject",
     name: "FXEEPROJECT",
     shortLabel: "FXEEPROJECT",
-    category: "Quản lý Tiến độ & Dự án",
-    status: "coming-soon",
-    statusLabel: "Coming Soon",
-    version: "Coming Soon",
-    releaseDate: "",
-    fileSize: "Sắp ra mắt",
-    license: "Coming Soon",
+    category: "Quản lý Tiến độ & Dự án (.MPP)",
+    status: "released",
+    statusLabel: "Đã phát hành",
+    version: "v1.0.9",
+    releaseDate: "2026-12-31",
+    fileSize: "119.5 MB",
+    license: "Miễn phí 100% • Hợp pháp",
     platforms: ["Windows 64-bit"],
     accentColor: "#007668",
     iconText: "PRJ",
     iconUrl: "assets/fxeeproject-icon.png",
-    coverImage: "",
-    blueprintPreview: {
-      tag: "COMING SOON • FXEEPROJECT",
-      title: "Lập tiến độ Gantt / CPM, Quản lý khối lượng & Báo cáo thi công",
-      subtitle:
-        "Sẽ ra mắt trong thời gian tới — kết nối khối lượng từ FXEECAD & FXEEREBAR để lập tiến độ, điều phối nguồn lực và xuất báo cáo sang FXEEPDF.",
-      metrics: [
-        { k: "Trạng thái", v: "Coming Soon" },
-        { k: "Tiến độ", v: "Gantt & Đường găng CPM" },
-        { k: "Liên thông", v: "QTO • BBS • FXEEPDF" },
-      ],
-    },
+    coverImage: "assets/fxeeproject-gantt.png",
+    coverCaption:
+      "Ảnh chụp thực tế FXEEPROJECT v1.0.9 — Biểu đồ Gantt 60 FPS, đường găng đỏ, thanh Ribbon chuẩn MS Project & khung Chi tiết công việc",
     tagline:
-      "Phần mềm lập tiến độ thi công (Gantt / CPM), theo dõi khối lượng – vật tư – chi phí và báo cáo dự án xây dựng.",
+      "Thay thế Microsoft Project 100% — Đọc/sửa/lưu trực tiếp .MPP giữ nguyên định dạng gốc, hỗ trợ Primavera P6 (.xer), Sơ đồ PERT, Tài nguyên & EVM/S-Curve.",
     description:
-      "FXEEPROJECT là mảnh ghép quản lý dự án và thi công trong hệ sinh thái FXEE, hướng tới sự tinh gọn, dễ thao tác cho chỉ huy trưởng, kỹ sư kế hoạch (QS/Planning) và ban quản lý dự án. Thay vì phải nhập liệu rời rạc giữa nhiều file Excel và phần mềm tiến độ nặng nề, FXEEPROJECT được thiết kế để nhận trực tiếp khối lượng từ FXEECAD / FXEEREBAR, lập biểu đồ tiến độ Gantt, tính đường găng (CPM), theo dõi sản lượng thực tế và xuất báo cáo đẹp mắt sang FXEEPDF.",
-    systemRequirements: "Windows 10 / 11 (64-bit) • Đang trong giai đoạn thiết kế & phát triển",
+      "FXEEPROJECT là phần mềm lập và kiểm soát tiến độ thi công chuyên nghiệp, miễn phí 100% và an toàn pháp lý — thay thế trọn vẹn Microsoft Project mà không tốn chi phí thuê bao đắt đỏ. Phần mềm đọc/sửa/lưu trực tiếp định dạng nhị phân .mpp (MS Project 2016–365) bảo toàn 100% WBS, lịch 6–7 ngày/tuần + ngày lễ, màu sắc từng dòng, Logo Header/Footer và thanh Bar 5 vị trí; tích hợp Canvas Gantt 60 FPS, lõi CPM/Multi-Baseline, Sơ đồ mạng PERT, Biểu đồ Tài nguyên & San bằng tải, EVM/S-Curve, kiểm định DCMA 14 điểm và xuất bản vẽ Vector PDF A4–A0 kèm khung ký tên 4 bên.",
+    systemRequirements:
+      "Windows 10 / 11 (64-bit) • Xử lý 100% Offline, hỗ trợ Worker Thread nạp tiến độ 30.000+ công tác mượt mà",
     quickSpecs: [
-      { label: "Trạng thái", value: "Coming Soon — Sẽ ra mắt sau" },
-      { label: "Biểu đồ tiến độ", value: "Gantt tương tác, CPM & Đường S-Curve" },
-      { label: "Liên thông FXEE", value: "Nhận QTO (FXEECAD) & BBS (FXEEREBAR)" },
-      { label: "Xuất hồ sơ", value: "Excel (.xlsx) & PDF khổ lớn (FXEEPDF)" },
+      { label: "Định dạng hỗ trợ", value: ".MPP (MS Project), .XER (P6), .XLSX, .XML" },
+      { label: "Lập lịch & Phân tích", value: "CPM Đường găng, PERT, EVM, DCMA 14-Pt" },
+      { label: "Tài nguyên & In ấn", value: "Resource Graph Unit/ngày • PDF A4–A0" },
+      { label: "Dung lượng bộ cài", value: "119.5 MB (Miễn phí • Tự động cập nhật)" },
     ],
     highlights: [
-      "Lập sơ đồ tiến độ Gantt trực quan, tự tính đường găng (CPM) & mốc nghiệm thu",
-      "Liên thông khối lượng bóc tách từ FXEECAD và bảng thép BBS từ FXEEREBAR",
-      "Theo dõi biểu đồ nhân lực, dòng tiền S-Curve và xuất báo cáo A3/A4 sang FXEEPDF",
+      "Đọc, sửa & lưu trực tiếp file .MPP (MS Project) giữ nguyên định dạng gốc, Logo, màu dòng & lịch làm việc",
+      "Canvas Gantt 60 FPS, Zoom Timeline 6 mức, Khóa thanh ngăn, Format Painter, Sơ đồ PERT & San bằng tải",
+      "Báo cáo EVM (SPI/CPI/EAC), biểu đồ chữ S (S-Curve), kiểm định DCMA 14 điểm & xuất PDF A4–A0 có khối ký tên",
     ],
     featureShowcases: [
       {
-        badge: "Lập & Kiểm soát Tiến độ",
-        title: "Biểu đồ Gantt tương tác, Đường găng (CPM) & So sánh Baseline",
+        badge: "Biểu đồ Gantt 60 FPS & Tương thích .MPP 100%",
+        title: "Mở, chỉnh sửa & lưu ngược file Microsoft Project (.mpp) mượt mà không cần học lại",
         description:
-          "Kéo thả trực tiếp thanh công việc trên trục thời gian, thiết lập quan hệ phụ thuộc (FS, SS, FF, SF), tự động tô nổi đường găng và so sánh tiến độ thực tế với kế hoạch gốc (Baseline) để cảnh báo sớm các hạng mục có nguy cơ chậm trễ.",
+          "Giao diện Ribbon quen thuộc theo chuẩn Microsoft Project giúp kỹ sư kế hoạch thao tác ngay lập tức: quản lý cây WBS nhiều cấp, 8 loại ràng buộc tiến độ, tô đỏ đường găng tự động, chụp nhiều Baseline, chọn nhiều dòng (Ctrl/Shift), Format Painter, nút Khóa/Mở khóa thanh ngăn chống co cột và thanh Zoom Timeline 6 mức (Ngày → Năm) siêu mượt.",
         bullets: [
-          "Phân rã cấu trúc công việc (WBS) chuẩn theo hạng mục công trình: Phần ngầm, Phần thân, Hoàn thiện, MEP",
-          "Cập nhật phần trăm hoàn thành thực tế theo ngày/tuần và tính tự động độ lệch tiến độ",
-          "In sơ đồ tiến độ khổ lớn (A3/A2/A1) trực tiếp qua máy in ảo Vector FXEEPDF Printer không vỡ chữ",
+          "Đọc & lưu ngược In-Place file .mpp (MS Project 2016–365) bảo toàn Logo Header/Footer, Font, màu tô dòng, lịch 6–7 ngày & 5 vị trí chữ trên thanh Bar",
+          "Hỗ trợ mở trực tiếp Primavera P6 (.xer), Microsoft Project XML (.xml) và Copy/Paste 2 chiều với Excel (.xlsx)",
+          "Khung Chi tiết công việc bên phải cho phép gán nhanh Tiền nhiệm và Tài nguyên theo cú pháp MS Project (Máy đào[2], Tổ thép[50%])",
         ],
-        blueprintCard: {
-          label: "MÔ HÌNH TIẾN ĐỘ GANTT & ĐƯỜNG GĂNG CPM",
-          diagramType: "gantt",
-          caption: "Ảnh giao diện thực tế sẽ được cập nhật ngay khi FXEEPROJECT ra mắt bản thử nghiệm đầu tiên.",
-        },
+        image: "assets/fxeeproject-gantt.png",
+        imageCaption:
+          "Ảnh chụp thực tế FXEEPROJECT v1.0.9 — Biểu đồ Gantt 60 FPS, đường găng đỏ, thanh Zoom 6 mức & bảng Chi tiết công việc",
       },
       {
-        badge: "Liên thông Khối lượng & Chi phí",
-        title: "Gắn khối lượng vật tư từ FXEECAD / FXEEREBAR vào biểu đồ S-Curve",
+        badge: "Sơ đồ mạng PERT (Network Diagram)",
+        title: "Trực quan hóa quan hệ logic, đường găng đỏ & thời gian dự trữ (Total Float)",
         description:
-          "Kết nối chặt chẽ với khối lượng bê tông, ván khuôn, hoàn thiện từ FXEECAD và bảng thống kê cốt thép BBS từ FXEEREBAR để tự sinh biểu đồ nhu cầu vật tư theo tuần, kế hoạch đặt hàng thép và đường cong giá trị giải ngân (S-Curve).",
+          "Chuyển sang Sơ đồ mạng PERT chỉ với 1 cú bấm trên thẻ Lập lịch để kiểm tra toàn bộ mạch logic thi công (FS, SS, FF, SF kèm độ trễ Lag/Lead). Đường găng được tô viền đỏ nối nét đứt nổi bật, hiển thị rõ ngày bắt đầu/kết thúc, Total Float (TF), % hoàn thành và có Minimap điều hướng nhanh toàn dự án.",
         bullets: [
-          "Giảm nhập liệu thủ công giữa kỹ sư triển khai bản vẽ (Shop/QS) và kỹ sư kế hoạch thi công",
-          "Tổng hợp nhanh báo cáo tuần/tháng, nhật ký công trường và bảng theo dõi thanh quyết toán",
-          "Lưu trữ nhẹ, xử lý 100% offline và hỗ trợ xuất/nhập file Excel linh hoạt",
+          "Phát hiện tức thì các công tác treo logic hoặc chuỗi đường găng quyết định tiến độ bàn giao",
+          "Tích hợp bộ lọc nhanh trên Ribbon: Chỉ đường găng, Chỉ Milestone, Chưa hoàn thành, Thu gọn WBS",
+          "Kéo-pan, phóng to/thu nhỏ mượt mà và tự động căn bố cục sơ đồ mạng khoa học",
         ],
-        blueprintCard: {
-          label: "LIÊN THÔNG KHỐI LƯỢNG → VẬT TƯ → S-CURVE",
-          diagramType: "scurve",
-          caption: "Đang trong lộ trình phát triển tiếp theo của Hệ sinh thái FXEE.",
-        },
+        image: "assets/fxeeproject-pert.png",
+        imageCaption:
+          "Ảnh chụp thực tế FXEEPROJECT v1.0.9 — Sơ đồ mạng PERT hiển thị đường găng đỏ, quan hệ logic FS/SS và Minimap góc phải",
+      },
+      {
+        badge: "Quản lý Tài nguyên & San bằng tải (Resource Leveling)",
+        title: "Bảng Tài Nguyên & Biểu đồ huy động theo Unit/ngày, Giờ/ngày & % Tải",
+        description:
+          "Khai báo đầy đủ đội nhóm nhân công, máy thi công với định mức tối đa (Max Units) và đơn giá/ngày để tự tính tổng giờ, chi phí dự kiến và đỉnh huy động. Biểu đồ Resource Graph phía dưới hiển thị trực quan biểu đồ huy động từng ngày kèm đường đỏ định mức tối đa và nút San bằng tải (Level) tự động xử lý vượt tải.",
+        bullets: [
+          "Chuyển đổi tức thì 3 chế độ biểu đồ Tài nguyên: Unit / ngày, Giờ / ngày và % Tải",
+          "Cảnh báo ngay trạng thái vượt định mức (Overallocated) và hỗ trợ San bằng tải theo độ ưu tiên",
+          "Đồng bộ 2 chiều giữa ô Tài nguyên trên bảng Gantt với Bảng Tài Nguyên (Resource Sheet)",
+        ],
+        image: "assets/fxeeproject-resource.png",
+        imageCaption:
+          "Ảnh chụp thực tế FXEEPROJECT v1.0.9 — Bảng Tài Nguyên (Resource Sheet) & Biểu đồ huy động theo Unit/ngày",
+      },
+      {
+        badge: "Báo cáo EVM, Biểu đồ S-Curve & Kiểm định DCMA 14-Point",
+        title: "Đo lường sức khỏe tiến độ & chi phí chuẩn quốc tế + Xuất Vector PDF A4–A0",
+        description:
+          "Thẻ Báo cáo & EVM tự động tổng hợp trọn bộ chỉ số quản trị dự án chuyên sâu: Tổng ngân sách (BAC), Giá trị kế hoạch (PV), Giá trị thu được (EV), Chỉ số tiến độ (SPI), Chỉ số chi phí (CPI), Dự báo hoàn thành (EAC) cùng biểu đồ chữ S (S-Curve) trực quan và bảng kiểm định chất lượng tiến độ chuẩn DCMA 14-Point.",
+        bullets: [
+          "Kiểm tra tự động 14 tiêu chí chất lượng tiến độ DCMA (công tác thiếu liên kết, Lag/Lead, ràng buộc cứng, Float lớn...)",
+          "Xuất bản vẽ tiến độ Vector PDF khổ A4–A0 sạch 100%, tùy chỉnh Header/Footer có Logo, in theo khoảng ngày & chèn khối Ký tên 4 bên ở trang cuối",
+          "Xuất báo cáo Excel 3 Sheet đầy đủ và xuất ngược định dạng chuẩn MSPDI XML chỉ với 1 cú bấm",
+        ],
+        image: "assets/fxeeproject-evm.png",
+        imageCaption:
+          "Ảnh chụp thực tế FXEEPROJECT v1.0.9 — Dashboard Báo cáo EVM, Biểu đồ chữ S (S-Curve) & Kiểm định chất lượng DCMA 14-Point",
       },
     ],
     extraCapabilities: [
       {
-        title: "Tối ưu cho kỹ sư Việt Nam",
-        desc: "Giao diện thuần tiếng Việt rõ ràng, lịch làm việc linh hoạt theo ngày nghỉ lễ và ca kíp công trường.",
+        title: "In & Xuất PDF A4–A0 chuẩn hồ sơ thi công",
+        desc: "Hỗ trợ chọn khoảng thời gian in (Date Range), lùi lề mm 4 cạnh, Header/Footer có Logo, khối Ký tên 4 bên ở trang cuối và Xem trước Zoom 20–300%.",
       },
       {
-        title: "Nhẹ & Không yêu cầu thuê bao",
-        desc: "Giữ trọn triết lý của hệ sinh thái FXEE: gọn nhẹ, mở file tức thì, chạy offline an toàn.",
+        title: "Kết nối BOQ & Cầu 4D BIM/CAD",
+        desc: "Tích hợp tab FXEE BIM / BOQ tự tính thời lượng từ khối lượng và cầu WebSocket cục bộ sẵn sàng liên thông với FXEECAD & FXEE3D.",
       },
       {
-        title: "Xuất hồ sơ trình duyệt nhanh",
-        desc: "Kết hợp cùng FXEEPDF để gộp tiến độ, phụ lục khối lượng và ký số USB Token thành bộ hồ sơ hoàn chỉnh.",
+        title: "Tự động cập nhật 1-Click & Song ngữ",
+        desc: "Hỗ trợ giao diện Sáng/Tối, song ngữ Việt–Anh, phím tắt Ctrl+K Command Palette và tự kiểm tra cập nhật đồng bộ hệ sinh thái FXEE.",
       },
     ],
-    downloads: [],
-    upcomingNote:
-      "FXEEPROJECT sẽ ra mắt sau (Coming Soon). Link tải chính thức cùng hình ảnh giao diện thực tế sẽ được cập nhật trực tiếp tại Sheet này ngay khi phát hành.",
+    downloads: [
+      {
+        label: "Bộ cài FXEEPROJECT v1.0.9 (Windows 64-bit — Mới nhất)",
+        platform: "Windows 10/11",
+        format: "FXEEProject Setup 1.0.9.exe",
+        size: "119.5 MB",
+        url: "https://drive.google.com/file/d/1prJ3slQGe_Zplkg-4bhbUC7jrYmeBAnZ/view?usp=sharing",
+        primary: true,
+      },
+    ],
     changelog: [
-      "Coming Soon — Đang xây dựng mô-đun lập tiến độ Gantt/CPM và liên thông khối lượng từ FXEECAD & FXEEREBAR.",
+      "v1.0.9 (31/12/2026) — Cố định hoàn toàn thanh ngăn bảng dữ liệu & Timeline (lưu vị trí thanh ngăn, độ rộng cột & cuộn) và bổ sung nút Khóa / Mở khóa thanh ngăn.",
+      "v1.0.8 (31/12/2026) — Giải mã đầy đủ Tracking Gantt trên file .mpp thực tế, chọn nhiều dòng + menu chuột phải, Format Painter, tab Định dạng giống MS Project & biểu đồ Tài nguyên theo Unit/ngày.",
+      "v1.0.7 (31/12/2026) — Bảo toàn 100% định dạng gốc từ MS Project .mpp (RTF Header/Footer tiếng Việt, Logo nhúng, Font, màu dòng, thanh Bar 5 vị trí) & Zoom Timeline mượt 6 mức.",
+      "v1.0.4 (30/12/2026) — Bổ sung khối Chữ ký & đóng dấu 1–5 bên ở đáy trang cuối khi in/xuất Vector PDF A4–A0 cùng tính năng tự động cập nhật 1-Click.",
     ],
   },
 ];
